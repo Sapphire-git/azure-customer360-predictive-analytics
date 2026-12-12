@@ -34,3 +34,19 @@ class Lake(unittest.TestCase):
         export(other, 3)
         with self.assertRaises(ValueError):
             land(db, other, "a")
+
+    def test_recovery(self):
+        import sqlite3
+        from unittest.mock import Mock
+        from bronze import ingest
+        db = sqlite3.connect(":memory:")
+        with self.assertRaises(OSError):
+            ingest(db, self.root, "a", 1, checkpoint=Mock(side_effect=OSError))
+        for table in ("cursor_log", "raw"):
+            self.assertFalse(db.execute("SELECT * FROM " + table).fetchone())
+        ingest(db, self.root, "a", 1, checkpoint=Mock(side_effect=[OSError, None]))
+        ingest(db, self.root, "old", 0, backfill=True)
+        self.assertEqual(db.execute("SELECT * FROM cursor_log").fetchall(), [(1, "a")])
+        self.assertEqual(db.execute("SELECT count(*) FROM audit").fetchone()[0], 6)
+        with self.assertRaises(ValueError):
+            ingest(db, self.root, "gap", 3)
