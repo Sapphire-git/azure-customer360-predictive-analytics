@@ -10,3 +10,14 @@ class Contracts(unittest.TestCase):
         self.assertTrue(errors("crm", dict(row, locale="en")))
         self.assertFalse(errors("crm", dict(row, version=2, locale="en")))
         self.assertTrue(errors("crm", dict(row, available="2024-01-01")))
+
+
+class Population(unittest.TestCase):
+    def test_aliases(self):
+        from sources import generate
+        feeds, truth = generate(50)
+        self.assertEqual(truth["legacy-0"], truth["acct-0-alt"])
+        self.assertGreater(len(feeds["crm"]), 50)
+        self.assertGreater(len(feeds["subscriptions"]), 50)
+        self.assertEqual(len({r["email"] for r in feeds["accounts"]
+                              if r["account"] == "acct-0"}), 2)
