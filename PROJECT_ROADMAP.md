@@ -10,3 +10,4 @@ Progress counts equal gates. See PROJECT_STATUS.md for results.
 8. 14:30 — reconcile batch scores, local SQL and independent KPI fixtures. Review Synapse SQL and six Power BI pages with DAX.
 9. Same run — exercise recovery, governance, drift and CI checks. Validate disabled Azure package against official references.
 10. 17:30 integration and 23:30 recheck by 23:59 — clean clone full suite, notebooks, quality reports, runbook, deployment notes, presentation, resume text and rebuild guide with 30+ answered questions. Report gaps explicitly.
+Gates 3–4 have portable evidence only as of Dec 12 23:30. Carry remaining checks alongside Gold and features.

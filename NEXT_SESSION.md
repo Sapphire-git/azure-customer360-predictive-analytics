@@ -1,11 +1,9 @@
-# Shared queue for both runs
-Fetch main and read AGENTS.md, PROJECT_STATUS.md and this file before acting. Compare git log against the roadmap. Continue from the first unverified gate.
-Dec 12 23:30 IST targets gates 3–4. Check local Spark, Delta jars and wheel caches first. If unavailable, implement and test portable behavior separately and leave Delta gates open. Never download at runtime.
-1. Verify manifest and allowlist feeds to exclude truth.
-2. Implement immutable batch storage and replay audit to avoid duplicates.
-3. Route contract rejects and reconcile all counts.
-4. Commit watermarks only after successful writes. Inject failures and exercise backfills.
-5. Specify parameterized ADF dependencies, retries and failure paths.
-6. Resolve aliases with dated evidence, abstain on conflicts and measure against truth.
-7. Implement Silver history corrections with PySpark Delta and rerun tests where available.
-Keep the complete original brief as scope. Final handoff requires all section 19 items including 30+ answered interview questions.
+# Shared queue • Dec 13 06:00 IST
+Fetch GitHub main, verify history and read AGENTS.md and PROJECT_STATUS.md. Use remote hashes if scratch history differs. Run python evaluate_lake.py and unittest discovery.
+1. Check offline runtime caches. Recover gates 3–4 with Delta Bronze and PySpark incremental Silver plus dated identity audit when possible.
+2. Specify ADF batch controls and recovery. Keep cloud disabled.
+3. Join only resolved accounts to paid orders and reconcile missing links.
+4. Build Gold profiles, engagement, retention and RFM segments at explicit grains.
+5. Create versioned as-of features with mature labels and isolated cohorts.
+6. Inject future and delayed records to prove invariance and test revenue reconciliation.
+7. Update documentation, notebooks and handoff evidence. Retain all section 19 deliverables and finish at least 26 more interview answers.

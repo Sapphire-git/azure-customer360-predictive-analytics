@@ -12,3 +12,6 @@ python export.py data/source
 ```
 
 Choose a new directory on a repeat run. Inspect manifest.json before consuming any JSONL. Compare hashes between batches with the same seed. Never train on identity_truth.json or outcomes as predictors. [Learning guide](PROJECT_LEARNING_GUIDE.md) · [Progress](PROJECT_STATUS.md) · [Next steps](NEXT_SESSION.md)
+
+## Local lake rehearsal
+Run `python evaluate_lake.py` for a disposable end-to-end Bronze and identity audit, then `python -m unittest discover -v`. See PROJECT_LEARNING_GUIDE.md for recovery and interpretation. SQLite and Python are reference implementations. Spark and Delta verification remains open.
