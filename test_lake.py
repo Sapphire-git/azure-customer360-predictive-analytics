@@ -19,3 +19,18 @@ class Lake(unittest.TestCase):
         (self.root / "crm.jsonl").write_bytes(b"")
         with self.assertRaises(ValueError):
             read_batch(self.root)
+
+    def test_replay(self):
+        import sqlite3
+        from bronze import initialize, land
+        db = sqlite3.connect(":memory:")
+        initialize(db)
+        counts = land(db, self.root, "a")
+        self.assertEqual(counts[1], 1)
+        self.assertEqual(land(db, self.root, "a"), counts)
+        with self.assertRaises(sqlite3.IntegrityError):
+            db.execute("DELETE FROM raw")
+        other = self.root.parent / "other"
+        export(other, 3)
+        with self.assertRaises(ValueError):
+            land(db, other, "a")
