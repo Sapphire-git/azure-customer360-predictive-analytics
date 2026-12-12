@@ -73,3 +73,10 @@ class Lake(unittest.TestCase):
             self.assertEqual([(r["plan"], r["valid_to"]) for r in history(data)], expected)
         crm = [dict(source=s, country=c, day=1, id=s) for s,c in [("C",None), ("alias","IN")]]
         self.assertEqual(customers({"crm":crm}, {s:("C","ok") for s in ("C","alias")})["C"]["country"],"IN")
+
+    def test_quality(self):
+        from evaluate_lake import evaluate
+        report = evaluate(32)
+        self.assertEqual(report["customers"], 32)
+        self.assertEqual(report["precision"], 1)
+        self.assertEqual(report["eligible"] - report["linked"], 2)
