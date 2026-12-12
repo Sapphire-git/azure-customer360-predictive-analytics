@@ -36,3 +36,19 @@ class Population(unittest.TestCase):
         self.assertTrue(any(r["available"] > r["day"] for r in feeds["usage"]))
         self.assertEqual(generate(20), generate(20))
         self.assertNotEqual(generate(20), generate(20, 42))
+
+    def test_export(self):
+        import hashlib
+        import tempfile
+        from pathlib import Path
+        from export import export
+        with tempfile.TemporaryDirectory() as folder:
+            root = Path(folder) / "a"
+            manifest = export(root, 60)
+            self.assertEqual(manifest, export(Path(folder) / "b", 60))
+            with self.assertRaises(FileExistsError):
+                export(root, 60)
+            for name, stats in manifest["feeds"].items():
+                data = (root / (name + ".jsonl")).read_bytes()
+                self.assertEqual(len(data.splitlines()), stats["rows"])
+                self.assertEqual(hashlib.sha256(data).hexdigest(), stats["sha256"])
