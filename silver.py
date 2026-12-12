@@ -39,3 +39,32 @@ def resolve(feeds):
         else:
             decisions[source] = None, "unmatched"
     return decisions
+
+
+def customers(feeds, decisions):
+    """Prefer the authoritative CRM then latest non-null alias country."""
+    grouped = defaultdict(list)
+    for row in feeds["crm"]:
+        canonical = decisions[row["source"]][0]
+        if canonical:
+            grouped[canonical].append(row)
+    result = {}
+    for key, group in grouped.items():
+        group.sort(key=lambda r: (r["source"] == key, r["day"], r["id"]), reverse=True)
+        result[key] = dict(country=next((r["country"] for r in group if r["country"]), None),
+                           joined=min(r["day"] for r in group))
+    return result
+
+
+def history(rows):
+    """Rebuild affected accounts from the full visible subscription snapshot."""
+    grouped = defaultdict(dict)
+    for row in rows:
+        days = grouped[row["account"]]
+        day = row["day"]
+        if day not in days or (row["available"], row["id"]) > (days[day]["available"], days[day]["id"]):
+            days[day] = row
+    for account, days in sorted(grouped.items()):
+        dates = sorted(days)
+        for start, end in zip(dates, dates[1:] + [None]):
+            yield dict(days[start], valid_to=end)

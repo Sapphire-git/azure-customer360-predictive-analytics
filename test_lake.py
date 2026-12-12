@@ -63,3 +63,13 @@ class Lake(unittest.TestCase):
         self.assertEqual(decisions["legacy-0"][0], "C00000")
         self.assertEqual(resolve({"crm": [], "accounts": [{"source":"x","email":"y"}]})["x"][1],
                          "unmatched")
+
+    def test_correction(self):
+        from silver import customers, history
+        rows = [dict(account="a", day=i, available=j, id=str(k), plan=p)
+                for k, (i,j,p) in enumerate([(1,1,"a"), (5,5,"b"), (3,6,"c"), (3,7,"d")])]
+        expected = [("a",3), ("d",5), ("b",None)]
+        for data in (rows, list(reversed(rows)) + rows):
+            self.assertEqual([(r["plan"], r["valid_to"]) for r in history(data)], expected)
+        crm = [dict(source=s, country=c, day=1, id=s) for s,c in [("C",None), ("alias","IN")]]
+        self.assertEqual(customers({"crm":crm}, {s:("C","ok") for s in ("C","alias")})["C"]["country"],"IN")
