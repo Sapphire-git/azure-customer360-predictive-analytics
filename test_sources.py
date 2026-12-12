@@ -21,3 +21,18 @@ class Population(unittest.TestCase):
         self.assertGreater(len(feeds["subscriptions"]), 50)
         self.assertEqual(len({r["email"] for r in feeds["accounts"]
                               if r["account"] == "acct-0"}), 2)
+
+    def test_cohorts(self):
+        from sources import generate
+        feeds, truth = generate()
+        invalid = [(name, errors(name, r)) for name in feeds for r in feeds[name]
+                   if errors(name, r)]
+        self.assertEqual(invalid, [("orders", ["cents"])] * 12)
+        self.assertTrue(all(feeds.values()))
+        positives = {r["source"] for r in feeds["outcomes"] if r["churn"]}
+        self.assertEqual(positives, {r["source"] for r in feeds["cancellations"]})
+        self.assertTrue(30 < len(positives) < 150)
+        self.assertTrue(all(r["available"] > r["day"] for r in feeds["outcomes"]))
+        self.assertTrue(any(r["available"] > r["day"] for r in feeds["usage"]))
+        self.assertEqual(generate(20), generate(20))
+        self.assertNotEqual(generate(20), generate(20, 42))
