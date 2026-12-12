@@ -50,3 +50,16 @@ class Lake(unittest.TestCase):
         self.assertEqual(db.execute("SELECT count(*) FROM audit").fetchone()[0], 6)
         with self.assertRaises(ValueError):
             ingest(db, self.root, "gap", 3)
+
+    def test_identity(self):
+        from silver import resolve, snapshot
+        from bronze import ingest
+        import sqlite3
+        db = sqlite3.connect(":memory:")
+        ingest(db, self.root, "a", 1)
+        self.assertEqual(resolve(snapshot(db, "2024-12-01"))["acct-0"][0], "C00000")
+        decisions = resolve(snapshot(db, "2026-01-01"))
+        self.assertEqual(decisions["acct-0"], (None, "conflict"))
+        self.assertEqual(decisions["legacy-0"][0], "C00000")
+        self.assertEqual(resolve({"crm": [], "accounts": [{"source":"x","email":"y"}]})["x"][1],
+                         "unmatched")
