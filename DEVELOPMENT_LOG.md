@@ -1,0 +1,2 @@
+# Dec 12 • foundation
+Empty remote, no prior continuity. Checked diagrams and ten gates before implementation. Python unittest passed successively 1, 2, 3 and 4 tests. Default export produced 22,305 rows, 12 expected rejects, 104/600 positives. Chose standard library for portable generation and separate evaluation truth. Shell push lacked credentials. Publish through GitHub Git objects with a fast-forward guard. Use git log for authoritative commit IDs.
