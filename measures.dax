@@ -1,0 +1,14 @@
+// Individual model measures. Install separately in Snapshot.
+Total Customers = DISTINCTCOUNT(Snapshot[customer])
+Active Customers = COALESCE(CALCULATE([Total Customers], KEEPFILTERS(Snapshot[active] = 1)), 0)
+Customer Churn Rate = AVERAGE(Snapshot[churn])
+Retention Rate = IF(NOT ISBLANK([Customer Churn Rate]), 1 - [Customer Churn Rate])
+Paid Revenue = SUM(Snapshot[spend]) / 100
+Revenue per Customer = DIVIDE([Paid Revenue], [Total Customers])
+Customer Lifetime Value = AVERAGE(Snapshot[spend]) / 100
+Monthly Recurring Revenue = SUM(Snapshot[mrr]) / 100
+Average Revenue per User = DIVIDE([Monthly Recurring Revenue], [Active Customers])
+High-Risk Customers = COALESCE(CALCULATE([Total Customers], KEEPFILTERS(Snapshot[flagged] = 1)), 0)
+Revenue at Risk = COALESCE(CALCULATE([Monthly Recurring Revenue], KEEPFILTERS(Snapshot[flagged] = 1)), 0)
+Customer Engagement Score = AVERAGE(Snapshot[sessions])
+Customer Segment Performance = DIVIDE([Paid Revenue], CALCULATE([Paid Revenue], ALLSELECTED('Segment')))
