@@ -28,6 +28,8 @@ With requirements.txt dependencies available locally run `python model.py` once 
 ## Serving and release checks
 Run `bash verify.sh` for disposable local CI. See [operations](OPERATIONS.md), [semantic model](POWERBI.md) and [Open notebook 10 in Colab](https://colab.research.google.com/github/Sapphire-git/azure-customer360-predictive-analytics/blob/main/10_batch_scoring_and_kpi_validation.ipynb). Repository modules and matplotlib required. Cells tested locally only.
 
+The final offline inventory is python release_acceptance.py. It verifies the section-19 artifact groups, notebook contracts, disabled ADF package, private-by-default Bicep design and governance lineage. The clean-tree reference path has 33 tests. Native Spark/Delta, actual MLflow, Azure, Colab and Power BI runtime acceptance remain explicitly open.
+
 ## Notebook index
 Upload the repository and work from its root. Links require repository access.
 

@@ -5,3 +5,4 @@ Dec 13 — Added Gold, RFM, versioned feature snapshots, mature retention and in
 Dec 13 — Added retention-1 experiment, scoring, evaluation, training notebook and drift design.
 Dec 13 — Added operational scoring, SQLite marts, Synapse and BI designs, controls, operations and notebook 10.
 Integration — Added durable identity audit, native draft, ten-notebook rehearsal and verified partial handoff materials.
+Final — Added disabled ADF and Bicep packages, governance lineage, offline experiment recovery, section-19 release gates and clean-tree final evidence.

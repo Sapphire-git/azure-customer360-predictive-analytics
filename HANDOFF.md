@@ -1,5 +1,5 @@
 # Integration handoff · 13 Dec 2026
-**Partial release** — five of ten gates verified. No Azure deployment, production claims or cloud runtime calls. Local tests cover the reference path. Optional technologies need separate acceptance.
+**Final partial release** — six of ten strict gates verified. No Azure deployment, production claims or cloud runtime calls. The complete offline reference framework passes from a clean tree. Native Spark/Delta and MLflow evidence remains mandatory before strict completion.
 
 ## Rebuild from a clean checkout
 Use Python 3.12 with requirements.txt packages and matplotlib 3.10.8 already available. For an offline wheelhouse use python -m pip install --no-index --find-links=/path/to/wheels -r requirements.txt. The repository does not distribute third-party binaries.
@@ -26,4 +26,9 @@ Use Python 3.12 with requirements.txt packages and matplotlib 3.10.8 already ava
 | Rebuild and interviews | PROJECT_LEARNING_GUIDE.md | 31 numbered Q&As |
 
 ## Outstanding acceptance
-Gates 3 and 4 require a local Spark session with compatible Delta Python and JVM libraries, transaction recovery, distributed SCD correction and equality checks against the reference. Gate 7 needs an actual local MLflow run with artifact retrieval. Gate 9 needs supported service configuration validation, IaC and deployment integration preparation. Gate 10 requires every mandatory offline gate from a fresh checkout. No optional skip counts as completion.
+Gates 3 and 4 require a local Spark session with compatible Delta Python and JVM libraries, transaction recovery, distributed SCD correction and equality checks against the reference. Gate 7 needs an actual local MLflow run with artifact retrieval. Gate 10 requires every mandatory offline gate from a fresh checkout. No optional skip counts as completion.
+
+## Final clean-tree evidence
+On 13 Dec 2026 the exported repository tree passed 33 unit tests, evaluate_lake.py, audit_gold.py, training, local experiment persistence and reload, batch scoring, portfolio reconciliation and deliberate one-cent corruption rejection. All ten notebooks passed their isolated local cell paths. Notebook 04 reported its explicit native Spark/Delta skip. The inventory found 21 mandatory artifact groups, ten notebooks and 36 interview answers. The ADF, infrastructure and governance validators found five ordered activities, two disabled infrastructure resources, six catalog assets, five lineage edges and four roles.
+
+Actual October holdout results remain precision 0.30, recall 0.2609, F1 0.2791, ROC-AUC 0.7249, PR-AUC 0.3298 and Brier 0.1297. These values describe seeded synthetic data and cannot evidence real-customer performance.
