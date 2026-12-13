@@ -1,9 +1,9 @@
-# Shared queue • Dec 13 09:30 IST
-Fetch main, read AGENTS.md and PROJECT_STATUS.md, verify history and run both audits and unittest discovery. Check offline dependency caches. Carry gates 3–4 forward including ADF controls, persistent identity decisions and PySpark/Delta tests.
-1. Build reproducible training frame from features.training and audit_gold.DATES. Check missingness and isolate Jan+Apr / July / October.
-2. Fit train-only preprocessing and prior baseline to measure lift.
-3. Compare logistic regression and shallow tree with fixed seeds for interpretability.
-4. Select threshold on July under explicit contact constraints. Freeze before October.
-5. Report held-out metrics, calibration, confusion and explanations.
-6. Version model, local MLflow if installed, model card and drift plan. Keep unsupported runtime gate open.
-7. Produce executable notebooks and update handoff. Preserve all section 19 scope. Guide has 31 answers.
+# Shared queue • Dec 13 14:30 IST
+Fetch origin/main, read AGENTS.md and PROJECT_STATUS.md, run tests and both audits. Use GitHub hashes and protect branch updates against concurrent work.
+1. Separate operational batch inference from sampled October evaluation to avoid selection bias.
+2. Build local SQL marts, score joins and reconciliation before Synapse read-only scripts.
+3. Define Power BI grain, measures, pages and independent KPI fixtures.
+4. Specify Purview, access, retention and drift controls.
+5. Recover ADF, Spark Delta, persistent identity audit and MLflow where dependencies permit.
+6. Prepare disabled Azure package and local CI/recovery checks.
+7. Complete notebooks, runbook and section 19 materials for integration. Only notebook 08 exists. Guide has 31 answers. Preserve open gates until verified.

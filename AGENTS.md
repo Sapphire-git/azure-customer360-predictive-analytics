@@ -3,3 +3,4 @@ Both schedules start with git fetch origin, git status, git log and a read of th
 Synthetic inputs only. No network in workloads, paid services, deployments, secrets or generated data in Git. Use GitHub for source sync only. Keep cloud designs disabled. Require a fresh clone with every mandatory offline gate passing before completion.
 Use evaluate_lake.py to check replay and identity before changing downstream grains.
 Run python audit_gold.py before model changes. Keep churn, identifiers and computed timestamps outside COLUMNS.
+Keep October holdout separate. Use fresh ignored data/ directories for model runs.

@@ -18,3 +18,7 @@ Run `python evaluate_lake.py` for a disposable end-to-end Bronze and identity au
 
 ## Gold and churn cohorts
 Run `python audit_gold.py` to reconcile paid revenue, segments and mature labels from disposable synthetic data. See gold.py for customer-day products and features.py for the predictor allowlist. The final audit date is unsuitable for campaign targeting because source activity stops at each cohort cutoff.
+
+## Retention experiment
+With requirements.txt dependencies available locally run `python model.py` once per fresh output directory. See [model card](MODEL_CARD.md) and [metrics](evaluation.json).
+[Open training notebook in Colab](https://colab.research.google.com/github/Sapphire-git/azure-customer360-predictive-analytics/blob/main/08_churn_model_training.ipynb) requires repository modules and matplotlib. Cells tested locally only.

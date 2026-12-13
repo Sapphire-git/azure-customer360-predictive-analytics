@@ -65,3 +65,8 @@ For training use list(training(db, "2026-01-01", DATES)) before closing the conn
 29. Why monitor segment mix? Sudden shifts may expose stale feeds or changed customer behavior.
 30. How would Delta improve recovery? Transaction logs enable consistent table snapshots and replayable writes. Cross-table coordination still needs orchestration.
 31. Why retain a baseline? It measures whether added model complexity produces useful lift.
+
+## Rebuild retention-1
+From the repository root run python model.py data/rebuild1. Use a new path on rerun because existing experiments are protected. Read evaluation.json inside that folder and compare the winner, threshold and confusion counts with the checked-in report. scores.csv contains only the October holdout, one row per customer, with risk, cutoff, threshold, model and flag. Only load locally generated trusted joblib files.
+
+Trace cohorts → split → fit → select → metrics in model.py. To debug a changed result inspect training missingness, confirm feature order and verify the three customer sets are disjoint. To experiment change the validation budget and model version, preserve the old report and reserve fresh unseen data before making performance claims. See MODEL_CARD.md for interpretation. Optional python tracking.py expects the default data/retention-1 directory and a locally installed MLflow. Only payload extraction has been tested.
