@@ -77,3 +77,24 @@ def select(models, validation):
                              ap=float(average_precision_score(y,p)))
     winner = max(results, key=lambda n: tuple(results[n][k] for k in ("precision","hits","ap")))
     return winner, results
+
+
+def metrics(y, p, threshold):
+    from sklearn import metrics as m
+    from sklearn.calibration import calibration_curve
+    pred = p >= threshold
+    prec, rec, _ = m.precision_recall_curve(y, p)
+    observed, predicted = calibration_curve(y, p, n_bins=5, strategy="quantile")
+    return dict(precision=float(m.precision_score(y,pred,zero_division=0)),
+                recall=float(m.recall_score(y,pred)), f1=float(m.f1_score(y,pred)),
+                roc_auc=float(m.roc_auc_score(y,p)), pr_auc=float(m.auc(rec,prec)),
+                ap=float(m.average_precision_score(y,p)), brier=float(m.brier_score_loss(y,p)),
+                confusion=m.confusion_matrix(y,pred,labels=[0,1]).tolist(),
+                calibration=list(zip(predicted.tolist(), observed.tolist())))
+
+
+def explain(pipe):
+    names = pipe[0].get_feature_names_out()
+    estimator = pipe[-1]
+    weights = estimator.coef_[0] if hasattr(estimator, "coef_") else estimator.feature_importances_
+    return dict(sorted(zip(names, weights.tolist()), key=lambda pair: -abs(pair[1])))

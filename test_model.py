@@ -26,3 +26,10 @@ class Experiment(unittest.TestCase):
         import numpy as np
         self.assertEqual(model.policy([1,1]+[0]*8, np.arange(10,0,-1)/10), (1.,2,.9))
         self.assertGreater(model.policy([0,1], np.ones(2))[2], 1)
+
+    def test_metrics(self):
+        import numpy as np
+        report = model.metrics([0,1,0,1], np.array([.1,.7,.2,.9]), .8)
+        self.assertEqual(report["confusion"], [[2,0],[1,1]])
+        self.assertEqual(report["recall"], .5)
+        self.assertEqual(report["pr_auc"], 1.)
