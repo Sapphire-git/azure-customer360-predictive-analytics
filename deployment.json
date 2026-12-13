@@ -1,0 +1,23 @@
+{
+  "enabled": false,
+  "environment": "REPLACE_ENV",
+  "storage": "REPLACE_ACCOUNT",
+  "identity": "managed",
+  "adf": {
+    "pipeline": "CustomerArrival",
+    "parameters": ["feed","sequence","batch","backfill","cutoff"],
+    "source": "landing/{feed}/{batch}/",
+    "sink": "bronze/{feed}/{batch}/",
+    "retries": 2,
+    "retry_seconds": 30,
+    "concurrency": 1,
+    "steps": ["LookupManifest","ValidateChecksum","CopyBinary","Reconcile","CommitCursor"],
+    "failure": "LogAndStop"
+  },
+  "jobs": [
+    {"task":"silver","after":[]},
+    {"task":"gold","after":["silver"]},
+    {"task":"score","after":["gold"]},
+    {"task":"publish","after":["score"]}
+  ]
+}

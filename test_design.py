@@ -15,3 +15,14 @@ class Design(unittest.TestCase):
         self.assertEqual(len(set(re.findall(r"^(.+?) = ",measures,re.M))),13)
         self.assertEqual(set(re.findall(r"Snapshot\[(\w+)\]",measures)),
                          set("customer active churn spend mrr flagged sessions".split()))
+
+    def test_disabled_plan(self):
+        import json
+        cfg = json.loads(Path("deployment.json").read_text())
+        self.assertIs(cfg["enabled"],False)
+        self.assertEqual(cfg["adf"]["steps"][-2:],["Reconcile","CommitCursor"])
+        prior = []
+        for job in cfg["jobs"]:
+            self.assertEqual(job["after"],prior[-1:])
+            prior.append(job["task"])
+        self.assertEqual(prior,["silver","gold","score","publish"])
