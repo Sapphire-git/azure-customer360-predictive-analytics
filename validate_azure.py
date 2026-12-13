@@ -34,5 +34,18 @@ def validate_infra():
     assert not list(ROOT.glob("**/*.tfstate"))
     return {"resources":2,"deploymentEnabled":False}
 
+def validate_governance():
+    spec=json.loads((ROOT/"governance/catalog.json").read_text())
+    assets={x["name"]:x for x in spec["assets"]}
+    assert len(assets)==6
+    assert all(x["owner"] and x["classification"] and x["retentionDays"]>0 for x in assets.values())
+    assert assets["bronze.crm"]["classification"]=="Restricted"
+    assert assets["serving.churn_scores"]["classification"]=="Restricted"
+    assert spec["roles"]["bi-reader"]=={"read":["semantic.customer_intelligence"],"write":[]}
+    for source,target in spec["lineage"]:
+        assert source in assets and target in assets
+    assert spec["purview"]["manualLineageForPython"] is True
+    return {"assets":len(assets),"edges":len(spec["lineage"]),"roles":len(spec["roles"])}
+
 if __name__ == "__main__":
-    print(validate_adf(), validate_infra())
+    print(validate_adf(), validate_infra(), validate_governance())

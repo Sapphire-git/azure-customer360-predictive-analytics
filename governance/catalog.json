@@ -1,0 +1,24 @@
+{
+  "assets": [
+    {"name":"bronze.crm","owner":"data-engineering","classification":"Restricted","retentionDays":90,"contains":["email","phone"]},
+    {"name":"silver.identity_bridge","owner":"identity-steward","classification":"Restricted","retentionDays":395,"contains":["canonical_customer_id","source_record_id"]},
+    {"name":"gold.customer360","owner":"analytics-engineering","classification":"Confidential","retentionDays":395,"contains":["customer_key"]},
+    {"name":"features.customer_v1","owner":"data-science","classification":"Confidential","retentionDays":730,"contains":["customer_key","feature_timestamp"]},
+    {"name":"serving.churn_scores","owner":"data-science","classification":"Restricted","retentionDays":395,"contains":["customer_key","risk_probability"]},
+    {"name":"semantic.customer_intelligence","owner":"business-intelligence","classification":"Internal","retentionDays":395,"contains":["aggregates"]}
+  ],
+  "lineage": [
+    ["bronze.crm","silver.identity_bridge"],
+    ["silver.identity_bridge","gold.customer360"],
+    ["gold.customer360","features.customer_v1"],
+    ["features.customer_v1","serving.churn_scores"],
+    ["serving.churn_scores","semantic.customer_intelligence"]
+  ],
+  "roles": {
+    "ingestion":{"read":["landing"],"write":["bronze","quarantine"]},
+    "identity-steward":{"read":["bronze","silver.identity_bridge"],"write":["silver.identity_bridge"]},
+    "scoring-job":{"read":["features.customer_v1","model.approved"],"write":["serving.churn_scores"]},
+    "bi-reader":{"read":["semantic.customer_intelligence"],"write":[]}
+  },
+  "purview":{"scanAfterApprovedRelease":true,"manualLineageForPython":true,"predictionClassification":"Restricted"}
+}
