@@ -1,9 +1,9 @@
-# Shared queue • Dec 13 06:00 IST
-Fetch GitHub main, verify history and read AGENTS.md and PROJECT_STATUS.md. Use remote hashes if scratch history differs. Run python evaluate_lake.py and unittest discovery.
-1. Check offline runtime caches. Recover gates 3–4 with Delta Bronze and PySpark incremental Silver plus dated identity audit when possible.
-2. Specify ADF batch controls and recovery. Keep cloud disabled.
-3. Join only resolved accounts to paid orders and reconcile missing links.
-4. Build Gold profiles, engagement, retention and RFM segments at explicit grains.
-5. Create versioned as-of features with mature labels and isolated cohorts.
-6. Inject future and delayed records to prove invariance and test revenue reconciliation.
-7. Update documentation, notebooks and handoff evidence. Retain all section 19 deliverables and finish at least 26 more interview answers.
+# Shared queue • Dec 13 09:30 IST
+Fetch main, read AGENTS.md and PROJECT_STATUS.md, verify history and run both audits and unittest discovery. Check offline dependency caches. Carry gates 3–4 forward including ADF controls, persistent identity decisions and PySpark/Delta tests.
+1. Build reproducible training frame from features.training and audit_gold.DATES. Check missingness and isolate Jan+Apr / July / October.
+2. Fit train-only preprocessing and prior baseline to measure lift.
+3. Compare logistic regression and shallow tree with fixed seeds for interpretability.
+4. Select threshold on July under explicit contact constraints. Freeze before October.
+5. Report held-out metrics, calibration, confusion and explanations.
+6. Version model, local MLflow if installed, model card and drift plan. Keep unsupported runtime gate open.
+7. Produce executable notebooks and update handoff. Preserve all section 19 scope. Guide has 31 answers.

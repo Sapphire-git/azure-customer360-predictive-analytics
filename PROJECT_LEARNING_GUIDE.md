@@ -27,3 +27,41 @@ Run the README commands. Check 104 positives and 12 invalid amounts. For experim
 2. Why keep rejected bytes? They let operators reproduce validation failures after a contract change.
 3. Why exclude CRM anchors from precision? Self-matches inflate apparent linking quality.
 4. Why use exclusive ends? A change on a boundary belongs to exactly one plan.
+
+## Rebuild Gold and features
+Run python audit_gold.py from the repository root. Read audit() from top to bottom. The temporary database isolates each experiment. To inspect individual records, pause immediately before db.close() and evaluate profiles(db, "2025-04-01")[0]["C00005"]. Compare with features.features(db, "2025-04-01") after importing the features module. Profiles retain inactive customers. The feature pool requires a positive current plan, no known cancellation and at least 90 days since CRM creation. The fixture has one subscription per customer, no reactivation and complete observation since signup.
+
+Gold keys are (canonical customer, cutoff) for profiles, nested transaction and engagement measures and RFM. Rebuild snapshots for each required UTC day and retain prior versions externally if needed. The reference returns in-memory dictionaries. Plan intervals use account and effective start. Cohort retention uses cutoff alone and counts only mature resolved labels. Retention equals one minus observed termination fraction. The terminal January 2026 audit is for lifetime reconciliation only. All purchases are stale by then because the simulator stops activity at cohort dates. Use the original cohort dates for segmentation demonstrations.
+
+Feature keys add version. computed is UTC run metadata. LINEAGE names upstream feeds, all customer measures depend on identity resolution. Spend, purchases, average, failed attempts and paid order recency cover visible history. Share divides by all resolved paid cents at cutoff. Sessions and inactivity use ages 0–89 days. Trend subtracts minutes at ages 30–59 from minutes at ages 0–29. Missing activity and purchase recencies stay null. MRR is current monthly cents. Changes count subsequent plan intervals. R counts recency bands through 30, 60 and older days. F counts thresholds 1/3/6 and M counts 1/20000/40000 cents. No purchase takes priority over lapsed (>60 days), champion (sum at least 8), then regular. Change segment() and boundary tests together and bump VERSION for feature changes.
+
+For training use list(training(db, "2026-01-01", DATES)) before closing the connection in audit_gold.py. Split January and April for fitting, July for validation and October for final testing. Outcomes identify sampled customers only after scoring features exist. Do not use this sampled set as the operational contact population.
+
+### Interview practice continued
+5. What is grain? The set of keys defining one record, here a customer and cutoff.
+6. Why store cents? Integer addition avoids binary rounding drift in reconciliation.
+7. Why separate unresolved revenue? Finance needs total sales even when attribution is unsafe.
+8. What causes fanout? Multiple payment rows joined to one order can repeat its value.
+9. How would retries change commerce? Aggregate successful settlements by order and reconcile refunds before joining.
+10. Why distinguish pending from failed? An absent payment may arrive tomorrow.
+11. Why use fixed RFM bands? They keep segment definitions comparable across refreshes.
+12. Why keep null recency? Zero means a purchase today, which differs from never purchasing.
+13. How is trend calculated? Subtract prior 30-day usage from recent 30-day usage.
+14. Why exclude a 90-day-old event? Ages zero through 89 already cover 90 daily buckets.
+15. What is an as-of join? Select only evidence available at the decision time.
+16. Why check availability? Backdated transactions can otherwise leak into training.
+17. Why wait 37 days? Allow 30 days for termination plus seven for reporting.
+18. What is censoring? The complete outcome window has not yet been observed.
+19. Why separate labels? Outcomes describe the future and must never enter predictors.
+20. Why split chronologically? Future cohorts approximate later operational decisions.
+21. Why isolate customers? Repeated identities can overstate generalization.
+22. How do you verify retention? Compare labels independently with qualifying cancellation events.
+23. How does a late correction affect SCD history? It can split intervals and move the previous end date.
+24. Why track feature versions? A changed formula can invalidate an existing model.
+25. What is training-serving skew? Scoring and fitting compute different representations of the same input.
+26. How should nulls be imputed? Fit imputation on training rows and reuse the fitted transformation.
+27. Why report PR-AUC? It emphasizes positive retrieval under class imbalance.
+28. How should an outreach threshold be chosen? Compare validation precision and recall under a contact budget.
+29. Why monitor segment mix? Sudden shifts may expose stale feeds or changed customer behavior.
+30. How would Delta improve recovery? Transaction logs enable consistent table snapshots and replayable writes. Cross-table coordination still needs orchestration.
+31. Why retain a baseline? It measures whether added model complexity produces useful lift.

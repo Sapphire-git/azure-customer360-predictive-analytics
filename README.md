@@ -15,3 +15,6 @@ Choose a new directory on a repeat run. Inspect manifest.json before consuming a
 
 ## Local lake rehearsal
 Run `python evaluate_lake.py` for a disposable end-to-end Bronze and identity audit, then `python -m unittest discover -v`. See PROJECT_LEARNING_GUIDE.md for recovery and interpretation. SQLite and Python are reference implementations. Spark and Delta verification remains open.
+
+## Gold and churn cohorts
+Run `python audit_gold.py` to reconcile paid revenue, segments and mature labels from disposable synthetic data. See gold.py for customer-day products and features.py for the predictor allowlist. The final audit date is unsuitable for campaign targeting because source activity stops at each cohort cutoff.
