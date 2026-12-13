@@ -21,3 +21,8 @@ class Experiment(unittest.TestCase):
         for pipe in models.values():
             self.assertEqual(pipe[0].statistics_[0], 2)
         self.assertEqual(models["prior"].predict_proba(x)[0,1], .25)
+
+    def test_budget(self):
+        import numpy as np
+        self.assertEqual(model.policy([1,1]+[0]*8, np.arange(10,0,-1)/10), (1.,2,.9))
+        self.assertGreater(model.policy([0,1], np.ones(2))[2], 1)

@@ -52,3 +52,28 @@ def fit(x, y):
     return {name: make_pipeline(SimpleImputer(strategy="median", add_indicator=True),
                                 StandardScaler(), estimator).fit(x, y)
             for name, estimator in estimators.items()}
+
+
+def policy(y, scores, budget=.2):
+    """Prefer precision at 10–20% coverage. Never break ties by identity."""
+    import numpy as np
+    candidates = []
+    for threshold in np.unique(scores):
+        mask = scores >= threshold
+        if .1 <= mask.mean() <= budget:
+            hits = int(np.asarray(y)[mask].sum())
+            candidates.append((hits/int(mask.sum()), hits, float(threshold)))
+    return max(candidates, default=(0., 0, 1.01))
+
+
+def select(models, validation):
+    from sklearn.metrics import average_precision_score
+    x, y = validation
+    results = {}
+    for name, pipe in models.items():
+        p = pipe.predict_proba(x)[:,1]
+        precision, hits, threshold = policy(y, p)
+        results[name] = dict(precision=precision, hits=hits, threshold=threshold,
+                             ap=float(average_precision_score(y,p)))
+    winner = max(results, key=lambda n: tuple(results[n][k] for k in ("precision","hits","ap")))
+    return winner, results
