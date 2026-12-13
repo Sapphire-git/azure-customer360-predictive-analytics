@@ -13,3 +13,4 @@ Progress counts equal gates. See PROJECT_STATUS.md for results.
 Gates 3–4 have portable evidence only as of Dec 12 23:30. Carry remaining checks alongside Gold and features.
 Dec 13 06:00 — 5 and 6 verified on Python reference path. Retain open gates 3 and 4.
 Gate 7 requires real local MLflow evidence. Payload checks alone are insufficient.
+Gate 8 local acceptance met Dec 13 14:30. Gate 9 remains open for deployment package validation and integration.

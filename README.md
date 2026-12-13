@@ -22,3 +22,6 @@ Run `python audit_gold.py` to reconcile paid revenue, segments and mature labels
 ## Retention experiment
 With requirements.txt dependencies available locally run `python model.py` once per fresh output directory. See [model card](MODEL_CARD.md) and [metrics](evaluation.json).
 [Open training notebook in Colab](https://colab.research.google.com/github/Sapphire-git/azure-customer360-predictive-analytics/blob/main/08_churn_model_training.ipynb) requires repository modules and matplotlib. Cells tested locally only.
+
+## Serving and release checks
+Run `bash verify.sh` for disposable local CI. See [operations](OPERATIONS.md), [semantic model](POWERBI.md) and [Open notebook 10 in Colab](https://colab.research.google.com/github/Sapphire-git/azure-customer360-predictive-analytics/blob/main/10_batch_scoring_and_kpi_validation.ipynb). Repository modules and matplotlib required. Cells tested locally only.
