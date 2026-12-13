@@ -1,8 +1,8 @@
-# Shared queue • Dec 13 17:30 IST
-Fetch main, read AGENTS.md and PROJECT_STATUS.md, inspect remote history and run bash verify.sh in a clean checkout.
-1. Recheck cached Spark/Delta/MLflow. Recover gates 3,4,7 if possible. Include persistent identity audit.
-2. Finish and execute notebooks 01–07 and 09. Validate 08 and 10 with them.
-3. Review service-specific deployment gaps and governance tests. deployment.json is a disabled design contract.
-4. Produce data dictionary, quality evidence, presentation and verified resume description.
-5. Audit all section 19 deliverables and 31 answers. Mark unsupported gates explicitly.
-6. Verify published files in clean checkout and prepare final 23:30 handoff before 23:59 IST.
+# Shared queue · Dec 13 23:30 IST
+Read AGENTS.md and PROJECT_STATUS.md after fetching origin/main. Preserve unrelated changes and use GitHub hashes. Deadline 23:59 IST.
+1. Run bash verify.sh and python check_notebooks.py from a fresh remote checkout. Record native skips.
+2. Harden any demonstrated failure and test before publishing. Recheck local Spark, Delta and MLflow availability without runtime downloads.
+3. Verify optional native recovery and artifact reload if possible, otherwise preserve explicit gaps.
+4. Review deployment and governance controls and close statically verifiable gaps without cloud calls.
+5. Audit HANDOFF.md against section 19, links, quality evidence, interview answers and measured results. Update continuity files.
+6. Publish verified changes, re-fetch and rerun clean acceptance. Deliver partial status unless every mandatory offline gate passes.

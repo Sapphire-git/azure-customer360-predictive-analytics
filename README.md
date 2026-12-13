@@ -3,8 +3,10 @@ A subscription retailer needs one profile per person across accounts. Retention 
 
 [Architecture and prediction contract](ARCHITECTURE.md) · [Acceptance gates](PROJECT_ROADMAP.md)
 
+[Integration handoff](HANDOFF.md) · [Data and quality](DATA.md) · [Presentation](PRESENTATION.md) · [Resume](RESUME.md)
+
 ## Rebuild the synthetic inputs
-From the root on Python 3.12, no packages or credentials required, run
+From the root with Python 3.12 and requirements.txt dependencies installed, run
 
 ```sh
 python -m unittest discover -v
@@ -25,3 +27,17 @@ With requirements.txt dependencies available locally run `python model.py` once 
 
 ## Serving and release checks
 Run `bash verify.sh` for disposable local CI. See [operations](OPERATIONS.md), [semantic model](POWERBI.md) and [Open notebook 10 in Colab](https://colab.research.google.com/github/Sapphire-git/azure-customer360-predictive-analytics/blob/main/10_batch_scoring_and_kpi_validation.ipynb). Repository modules and matplotlib required. Cells tested locally only.
+
+## Notebook index
+Upload the repository and work from its root. Links require repository access.
+
+- [01 customer data generation](https://colab.research.google.com/github/Sapphire-git/azure-customer360-predictive-analytics/blob/main/01_customer_data_generation.ipynb)
+- [02 exploratory data analysis](https://colab.research.google.com/github/Sapphire-git/azure-customer360-predictive-analytics/blob/main/02_exploratory_data_analysis.ipynb)
+- [03 bronze ingestion](https://colab.research.google.com/github/Sapphire-git/azure-customer360-predictive-analytics/blob/main/03_bronze_ingestion.ipynb)
+- [04 pyspark customer transformations](https://colab.research.google.com/github/Sapphire-git/azure-customer360-predictive-analytics/blob/main/04_pyspark_customer_transformations.ipynb)
+- [05 customer identity resolution](https://colab.research.google.com/github/Sapphire-git/azure-customer360-predictive-analytics/blob/main/05_customer_identity_resolution.ipynb)
+- [06 customer360 and segmentation](https://colab.research.google.com/github/Sapphire-git/azure-customer360-predictive-analytics/blob/main/06_customer360_and_segmentation.ipynb)
+- [07 ml feature engineering](https://colab.research.google.com/github/Sapphire-git/azure-customer360-predictive-analytics/blob/main/07_ml_feature_engineering.ipynb)
+- [08 churn model training](https://colab.research.google.com/github/Sapphire-git/azure-customer360-predictive-analytics/blob/main/08_churn_model_training.ipynb)
+- [09 model evaluation and explainability](https://colab.research.google.com/github/Sapphire-git/azure-customer360-predictive-analytics/blob/main/09_model_evaluation_and_explainability.ipynb)
+- [10 batch scoring and kpi validation](https://colab.research.google.com/github/Sapphire-git/azure-customer360-predictive-analytics/blob/main/10_batch_scoring_and_kpi_validation.ipynb)

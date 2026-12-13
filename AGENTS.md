@@ -5,3 +5,4 @@ Use evaluate_lake.py to check replay and identity before changing downstream gra
 Run python audit_gold.py before model changes. Keep churn, identifiers and computed timestamps outside COLUMNS.
 Keep October holdout separate. Use fresh ignored data/ directories for model runs.
 Run bash verify.sh before handoff. It tests local serving, not cloud deployment or missing runtime gates.
+Run python check_notebooks.py separately from verify.sh. Inspect native skips and preserve explicit acceptance gaps.

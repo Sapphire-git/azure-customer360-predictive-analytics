@@ -4,3 +4,4 @@ Dec 12 23:30 IST — Added manifest verification, transactional Bronze, dated id
 Dec 13 — Added Gold, RFM, versioned feature snapshots, mature retention and independent audits.
 Dec 13 — Added retention-1 experiment, scoring, evaluation, training notebook and drift design.
 Dec 13 — Added operational scoring, SQLite marts, Synapse and BI designs, controls, operations and notebook 10.
+Integration — Added durable identity audit, native draft, ten-notebook rehearsal and verified partial handoff materials.
