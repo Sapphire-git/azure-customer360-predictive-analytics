@@ -12,3 +12,12 @@ class Experiment(unittest.TestCase):
         self.assertEqual([(len(x), int(y.sum())) for x,y in parts], [(290,49),(145,26),(145,23)])
         self.assertFalse(set(parts[0][0]) & {"customer","cutoff","churn","computed"})
         self.assertEqual(model.describe(*parts[0])["n"], 290)
+
+    def test_preprocess(self):
+        import pandas as pd
+        x = pd.DataFrame({"a":[1.,2.,None,9.]})
+        models = model.fit(x, [1,0,0,0])
+        x.loc[0,"a"] = 999
+        for pipe in models.values():
+            self.assertEqual(pipe[0].statistics_[0], 2)
+        self.assertEqual(models["prior"].predict_proba(x)[0,1], .25)
