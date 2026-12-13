@@ -33,3 +33,16 @@ class Experiment(unittest.TestCase):
         self.assertEqual(report["confusion"], [[2,0],[1,1]])
         self.assertEqual(report["recall"], .5)
         self.assertEqual(report["pr_auc"], 1.)
+
+    def test_artifacts(self):
+        import joblib
+        import pandas as pd
+        with model.TemporaryDirectory() as tmp:
+            root = model.Path(tmp) / "v1"
+            report = model.run(root)
+            x, _ = list(model.cohorts())[-1]
+            pipe = joblib.load(root / "pipeline.joblib")
+            result = model.score(pipe,x,report)
+            pd.testing.assert_series_equal(result.risk, pd.read_csv(root/"scores.csv").risk)
+            with self.assertRaises(ValueError):
+                model.score(pipe,x.iloc[:,::-1],report)

@@ -98,3 +98,43 @@ def explain(pipe):
     estimator = pipe[-1]
     weights = estimator.coef_[0] if hasattr(estimator, "coef_") else estimator.feature_importances_
     return dict(sorted(zip(names, weights.tolist()), key=lambda pair: -abs(pair[1])))
+
+
+def experiment():
+    train, valid, test = cohorts()
+    models = fit(*train)
+    winner, decisions = select(models, valid)
+    x, y = test
+    results = {n: metrics(y, pipe.predict_proba(x)[:,1], decisions[n]["threshold"])
+               for n,pipe in models.items()}
+    report = dict(model_version="retention-1", feature_version=VERSION, training=describe(*train),
+                  winner=winner, validation=decisions, test=results,
+                  explanation={n:explain(models[n]) for n in ("logistic","tree")})
+    return report, models[winner], x
+
+
+def score(pipe, x, report):
+    if tuple(x.columns) != COLUMNS or report["feature_version"] != VERSION or not x.index.is_unique:
+        raise ValueError("incompatible scoring frame")
+    threshold = report["validation"][report["winner"]]["threshold"]
+    p = pipe.predict_proba(x)[:,1]
+    return pd.DataFrame(dict(customer=x.index, risk=p, flagged=p >= threshold,
+                             model=report["model_version"], threshold=threshold))
+
+
+def run(root):
+    import json
+    import joblib
+    report, pipe, x = experiment()
+    root.mkdir(parents=True, exist_ok=False)
+    (root / "evaluation.json").write_text(json.dumps(report, indent=2, allow_nan=False)+"\n")
+    joblib.dump(pipe, root / "pipeline.joblib")
+    scores = score(pipe, x, report)
+    scores["cutoff"] = DATES[-1]
+    scores.to_csv(root / "scores.csv", index=False)
+    return report
+
+
+if __name__ == "__main__":
+    import sys
+    print(run(Path(sys.argv[1] if len(sys.argv)>1 else "data/retention-1"))["winner"])
