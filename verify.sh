@@ -4,6 +4,8 @@ export OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1
 work=$(mktemp -d)
 trap 'rm -rf "$work"' EXIT
 python -m unittest discover -v
+python validate_azure.py
+python release_acceptance.py
 python evaluate_lake.py
 python audit_gold.py
 python model.py "$work/model"
