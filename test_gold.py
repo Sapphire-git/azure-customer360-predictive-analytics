@@ -24,3 +24,18 @@ class Gold(unittest.TestCase):
         for days, label in [(30,"champion"),(61,"lapsed"),(None,"no purchase")]:
             self.assertEqual(segment(dict(recency=days, purchases=6 if days else 0,
                                           spend=40000))["segment"], label)
+
+    def test_profiles(self):
+        from gold import profiles
+        from sources import generate
+        feeds, _ = generate(32)
+        from unittest.mock import patch
+        from collections import defaultdict
+        feeds["orders"] = [r for r in feeds["orders"] if r["cents"] > 0]
+        with patch("gold.snapshot", return_value=defaultdict(list, feeds)):
+            rows, audit = profiles(None, "2026-01-01")
+        paid = {r["order"] for r in feeds["payments"] if r["status"] == "paid"}
+        self.assertEqual(sum(r["cents"] for r in feeds["orders"] if r["id"] in paid),
+                         sum(r["spend"] for r in rows.values()) + audit["unresolved_paid"])
+        self.assertEqual(len(rows), 32)
+        self.assertAlmostEqual(sum(r["share"] for r in rows.values()), 1)

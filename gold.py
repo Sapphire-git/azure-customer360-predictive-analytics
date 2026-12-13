@@ -61,3 +61,32 @@ def segment(row):
     group = ("no purchase" if not f else "lapsed" if r == 1 else
              "champion" if r + f + m >= 8 else "regular")
     return dict(r=r, f=f, m=m, segment=group)
+
+
+def profiles(db, cutoff):
+    feeds = snapshot(db, cutoff)
+    links = resolve(feeds)
+    sales, audit = commerce(feeds, links)
+    groups = defaultdict(lambda: defaultdict(list))
+    for feed in ("usage", "engagement", "cancellations", "subscriptions"):
+        records = history(feeds[feed]) if feed == "subscriptions" else feeds[feed]
+        for row in records:
+            cid = links.get(row["source"], (None,))[0]
+            if cid:
+                groups[cid][feed].append(row)
+    result = {}
+    total = sum(transactions(rows, cutoff)["spend"] for rows in sales.values())
+    for cid, crm in customers(feeds, links).items():
+        g = groups[cid]
+        plans = g["subscriptions"]
+        current = [p for p in plans if p["valid_to"] is None and p["monthly_cents"] > 0]
+        if len(current) > 1:
+            raise ValueError("multiple concurrent plans outside v1")
+        active = bool(current and not g["cancellations"])
+        tx = transactions(sales.get(cid, []), cutoff)
+        result[cid] = dict(**crm, **tx, **segment(tx), active=active, cutoff=cutoff,
+                           tenure=age(cutoff, crm["joined"]), changes=max(0,len(plans)-1),
+                           mrr=current[0]["monthly_cents"] if active else 0,
+                           share=tx["spend"]/total if total else 0,
+                           **engagement(g["usage"] + g["engagement"], cutoff))
+    return result, audit
