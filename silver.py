@@ -68,3 +68,27 @@ def history(rows):
         dates = sorted(days)
         for start, end in zip(dates, dates[1:] + [None]):
             yield dict(days[start], valid_to=end)
+
+
+def audit_identity(db, cutoff):
+    """Append changed decisions only, preserving prior same-day revisions."""
+    feeds = snapshot(db, cutoff)
+    decisions = resolve(feeds)
+    evidence = defaultdict(list)
+    for row in feeds["crm"] + feeds["accounts"]:
+        evidence[row["source"]].append((row["id"], row["available"]))
+    with db:
+        db.execute("""CREATE TABLE IF NOT EXISTS identity_history(
+          revision INTEGER PRIMARY KEY, cutoff TEXT, source TEXT, customer TEXT,
+          reason TEXT, evidence TEXT, recorded TEXT DEFAULT CURRENT_TIMESTAMP)""")
+        db.execute("""CREATE INDEX IF NOT EXISTS decisions_by_source ON
+                      identity_history(cutoff,source,revision)""")
+        for source, (customer, reason) in sorted(decisions.items()):
+            key = cutoff, source
+            value = customer, reason, json.dumps(sorted(evidence[source]))
+            last = db.execute("""SELECT customer,reason,evidence FROM identity_history
+                WHERE cutoff=? AND source=? ORDER BY revision DESC LIMIT 1""", key).fetchone()
+            if last != value:
+                db.execute("""INSERT INTO identity_history(cutoff,source,customer,reason,evidence)
+                              VALUES(?,?,?,?,?)""", key + value)
+    return decisions
