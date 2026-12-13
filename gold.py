@@ -36,3 +36,28 @@ def transactions(rows, cutoff):
     return dict(spend=cents, purchases=len(paid), average=cents / len(paid) if paid else 0,
                 recency=min((age(cutoff, r["day"]) for r in paid), default=None),
                 failures=len(rows) - len(paid))
+
+
+def engagement(events, cutoff):
+    recent = prior = sessions = 0
+    last = None
+    for r in events:
+        days = age(cutoff, r["day"])
+        if 0 <= days < 90:
+            last = min(last, days) if last is not None else days
+            sessions += r.get("sessions", 0)
+            if days < 30:
+                recent += r.get("minutes", 0)
+            elif days < 60:
+                prior += r.get("minutes", 0)
+    return dict(sessions=sessions, minutes=recent, trend=recent-prior, inactive_days=last)
+
+
+def segment(row):
+    days = row["recency"]
+    r = 0 if days is None else 1 + int(days <= 60) + int(days <= 30)
+    f = sum(row["purchases"] >= x for x in (1, 3, 6))
+    m = sum(row["spend"] >= x for x in (1, 20000, 40000))
+    group = ("no purchase" if not f else "lapsed" if r == 1 else
+             "champion" if r + f + m >= 8 else "regular")
+    return dict(r=r, f=f, m=m, segment=group)

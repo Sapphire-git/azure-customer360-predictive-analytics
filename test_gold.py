@@ -15,3 +15,12 @@ class Gold(unittest.TestCase):
         feeds["payments"] *= 2
         with self.assertRaises(ValueError):
             commerce(feeds, {})
+
+    def test_behavior(self):
+        from gold import engagement, segment
+        events = [dict(day=d, minutes=10) for d in ("2025-01-01","2025-03-02","2025-03-03")]
+        self.assertEqual(engagement(events, "2025-04-01"),
+                         dict(sessions=0, minutes=10, trend=0, inactive_days=29))
+        for days, label in [(30,"champion"),(61,"lapsed"),(None,"no purchase")]:
+            self.assertEqual(segment(dict(recency=days, purchases=6 if days else 0,
+                                          spend=40000))["segment"], label)
