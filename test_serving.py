@@ -15,3 +15,19 @@ class Serving(unittest.TestCase):
             row = batch(None,"2025-10-01",Pipe(),report).iloc[0]
             self.assertTrue(row.flagged)
             self.assertEqual(row.customer,"new")
+
+    def test_kpis(self):
+        import pandas as pd
+        import sqlite3
+        from serving import publish
+        p = pd.DataFrame(dict(customer=list("abc"),cutoff=["d"]*3,active=[1,1,0],
+                              spend=[500,100,0],mrr=[200,100,0],sessions=[3,6,0],segment=["x"]*3))
+        s = pd.DataFrame(dict(customer=list("ab"),cutoff=["d"]*2,risk=[.8,.1],flagged=[1,0],
+                              model=["m"]*2,threshold=[.5]*2,feature_version=["v"]*2))
+        o = pd.DataFrame(dict(customer=["a","b"],cutoff=["d"]*2,churn=[1,0]))
+        with sqlite3.connect(":memory:") as db:
+            row = publish(db,p,s,o).iloc[0]
+            self.assertEqual(list(row),["d",3,2,600,200,300,150,2,1,200,3,2,.5,.5])
+            self.assertEqual(db.execute("select sum(paid_cents) from segments").fetchone()[0],600)
+        with self.assertRaises(sqlite3.IntegrityError):
+            publish(sqlite3.connect(":memory:"),p,pd.concat([s,s]),o)
