@@ -1,0 +1,14 @@
+{
+  "name": "CustomerLake",
+  "properties": {
+    "type": "AzureBlobFS",
+    "typeProperties": {
+      "url": "https://@{linkedService().storageAccount}.dfs.core.windows.net"
+    },
+    "parameters": {
+      "storageAccount": {"type": "String"}
+    },
+    "connectVia": {"referenceName": "AutoResolveIntegrationRuntime", "type": "IntegrationRuntimeReference"},
+    "annotations": ["DESIGN_ONLY", "MANAGED_IDENTITY_REQUIRED"]
+  }
+}

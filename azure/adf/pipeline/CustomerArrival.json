@@ -1,0 +1,21 @@
+{
+  "name": "CustomerArrival",
+  "properties": {
+    "parameters": {
+      "feed": {"type": "string"},
+      "sequence": {"type": "int"},
+      "batch": {"type": "string"},
+      "backfill": {"type": "bool", "defaultValue": false},
+      "cutoff": {"type": "string"}
+    },
+    "variables": {"committed": {"type": "Boolean", "defaultValue": false}},
+    "activities": [
+      {"name": "LookupManifest", "type": "Lookup", "dependsOn": [], "policy": {"retry": 2, "retryIntervalInSeconds": 30}},
+      {"name": "ValidateChecksum", "type": "DatabricksNotebook", "dependsOn": [{"activity": "LookupManifest", "dependencyConditions": ["Succeeded"]}], "policy": {"retry": 0}, "typeProperties": {"notebookPath": "/customer360/validate_manifest"}},
+      {"name": "CopyBinary", "type": "Copy", "dependsOn": [{"activity": "ValidateChecksum", "dependencyConditions": ["Succeeded"]}], "policy": {"retry": 2, "retryIntervalInSeconds": 30}},
+      {"name": "Reconcile", "type": "DatabricksNotebook", "dependsOn": [{"activity": "CopyBinary", "dependencyConditions": ["Succeeded"]}], "policy": {"retry": 0}, "typeProperties": {"notebookPath": "/customer360/reconcile_batch"}},
+      {"name": "CommitCursor", "type": "DatabricksNotebook", "dependsOn": [{"activity": "Reconcile", "dependencyConditions": ["Succeeded"]}], "policy": {"retry": 0}, "typeProperties": {"notebookPath": "/customer360/commit_cursor"}}
+    ],
+    "annotations": ["DESIGN_ONLY", "DO_NOT_DEPLOY_FROM_CI"]
+  }
+}

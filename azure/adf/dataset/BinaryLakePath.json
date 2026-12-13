@@ -1,0 +1,24 @@
+{
+  "name": "BinaryLakePath",
+  "properties": {
+    "linkedServiceName": {
+      "referenceName": "CustomerLake",
+      "type": "LinkedServiceReference",
+      "parameters": {"storageAccount": "@dataset().storageAccount"}
+    },
+    "parameters": {
+      "storageAccount": {"type": "String"},
+      "container": {"type": "String"},
+      "directory": {"type": "String"},
+      "file": {"type": "String"}
+    },
+    "type": "Binary",
+    "typeProperties": {"location": {
+      "type": "AzureBlobFSLocation",
+      "fileName": "@dataset().file",
+      "folderPath": "@dataset().directory",
+      "fileSystem": "@dataset().container"
+    }},
+    "annotations": ["DESIGN_ONLY"]
+  }
+}
