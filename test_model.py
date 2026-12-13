@@ -46,3 +46,11 @@ class Experiment(unittest.TestCase):
             pd.testing.assert_series_equal(result.risk, pd.read_csv(root/"scores.csv").risk)
             with self.assertRaises(ValueError):
                 model.score(pipe,x.iloc[:,::-1],report)
+
+    def test_tracking_payload(self):
+        from tracking import payload
+        params, metrics = payload(dict(winner="tree", model_version="x", feature_version="v1",
+                                       validation={"tree":{"threshold":.3}},
+                                       test={"tree":{"ap":.4,"confusion":[[1,0],[1,0]]}}))
+        self.assertEqual(params["threshold"], .3)
+        self.assertEqual(metrics, {"tree_ap":.4})
