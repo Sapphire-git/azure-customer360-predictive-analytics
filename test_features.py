@@ -31,3 +31,12 @@ class Features(unittest.TestCase):
                             (i,json.dumps(row).encode()))
         self.assertEqual(before, values())
         self.assertGreater(features(self.db, "2025-01-02")["C00004"]["values"]["minutes"], 190000)
+
+    def test_maturity(self):
+        from features import training, retention
+        days = ["2025-01-01","2025-04-01"]
+        self.assertFalse(list(training(self.db, "2025-02-06", days)))
+        rows = list(training(self.db, "2025-02-07", days))
+        self.assertEqual(len(rows), 9)
+        self.assertEqual(next(retention(rows))["eligible"], 9)
+        self.assertEqual(len({r["customer"] for r in rows}), len(rows))
