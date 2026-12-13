@@ -1,4 +1,6 @@
 # retention-1 · synthetic prioritization exercise
+The mandatory offline path writes the selected model, evaluation JSON, parameters and metrics to a local SQLite run registry and copies immutable artifacts under the run ID. The verify script reloads that record and model artifact before scoring. If MLflow is installed, tracking.py can record the same payload to a local MLflow SQLite store. The fallback proves experiment lineage and artifact recovery without claiming an MLflow runtime was exercised.
+
 Predict termination in the next 30 days for eligible customers under feature contract v1. Seed 360. Training Jan and Apr 2025 (49 positives among 290), July validation (26/145) and October holdout (23/145). Only eight training recencies were missing. Fit median imputation with missing indicators and standardization on training only. Keep natural prevalence for probability estimation. Use average precision and threshold tuning to address imbalance.
 
 The prior gives a constant risk. A depth-three tree with 20 observations per leaf tests nonlinear interactions while limiting fragmentation. L2 logistic regression with C=0.25 shrinks correlated RFM and activity coefficients. Standardized inactivity (+0.683) and failures (+0.325) increase fitted log odds, monetary tier (−0.315) reduces them conditional on other inputs. These associations do not establish causality.
