@@ -5,6 +5,51 @@ A subscription retailer needs one profile per person across accounts. Retention 
 
 [Integration handoff](HANDOFF.md) · [Data and quality](DATA.md) · [Presentation](PRESENTATION.md) · [Resume](RESUME.md)
 
+## Platform architecture
+
+The monthly run answers two questions. **Who is likely to cancel in the next 30 days?** **How much monthly recurring revenue is associated with those customers?**
+
+```mermaid
+flowchart TD
+    A["11 synthetic feeds · CRM, billing, usage and more"] --> B["Bronze · Verify manifests and retain raw batches"]
+    B -->|Invalid rows| Q["Quarantine with rejection reasons"]
+    B -->|Accepted rows| C["Silver · Resolve identities and rebuild plan history"]
+    C --> D["Gold · One profile per customer and cutoff"]
+    D --> F["Point-in-time features · Spend, activity and payment history"]
+    F -->|Historical cohorts| T["Train and compare models on time-ordered cohorts"]
+    L["Mature churn labels"] --> T
+    T -->|Selected model and threshold| S["Score every eligible customer"]
+    F -->|Current snapshot| S
+    D -->|All profiles| J["SQLite · Join on customer and cutoff"]
+    S -->|Risk scores| J
+    L -->|Observed outcomes| J
+    J --> R["Export six CSVs · Profiles, portfolio, segments, distribution, outcomes and scores"]
+    R --> V["Reconcile customer counts, revenue and risk totals"]
+    classDef lake fill:#e0f2fe,stroke:#0369a1,color:#0c4a6e
+    classDef ml fill:#ede9fe,stroke:#7c3aed,color:#4c1d95
+    classDef review fill:#fef3c7,stroke:#b45309,color:#78350f
+    classDef result fill:#d1fae5,stroke:#047857,color:#064e3b
+    class B,C,D lake
+    class F,T,S,L ml
+    class Q review
+    class J,V,R result
+```
+
+**Why the branches matter.** At the October 2025 cutoff, the join preserved all 600 profiles. Of those, 505 qualified for scoring and 20 were flagged. Only 145 had mature holdout labels for evaluating the model. Keeping outcomes separate from predictors prevents future information from influencing a score.
+
+### Azure deployment design
+
+The diagram above follows the offline Python and SQLite implementation. The Azure design below is unexecuted.
+
+| Stage | Planned Azure implementation |
+| --- | --- |
+| Ingest and replay | Azure Data Factory orchestrates manifest checks and copies raw batches into ADLS Gen2. |
+| Resolve and aggregate | Azure Databricks uses PySpark and Delta Lake for identity history, customer snapshots and feature tables. |
+| Train and score | MLflow tracks experiments and model versions. A batch job applies the selected model to eligible customers. |
+| Serve and govern | Synapse serverless SQL exposes approved Parquet releases to Power BI Import. Microsoft Purview catalogs assets, ownership and lineage. |
+
+[Prediction rules](ARCHITECTURE.md) · [Model evaluation](MODEL_CARD.md) · [SQL joins and KPIs](local.sql) · [Deployment and recovery](OPERATIONS.md)
+
 ## Rebuild the synthetic inputs
 From the root with Python 3.12 and requirements.txt dependencies installed, run
 
